@@ -162,12 +162,10 @@ export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/emulator
 
-emuside() {
-    swaymsg '[title="^Emulator"] move scratchpad' > /dev/null 2>&1
-}
+# alias
 alias emu='QT_QPA_PLATFORM=xcb emulator -avd Expo_Device -gpu host -no-snapshot-save -skin 1080x1920'
 alias emulist="emulator -list-avds"
-alias emustart="emulator -avd Pixel_10 -no-boot-anim -skin 1080x1920"
+# alias emustart="emulator -avd Pixel_10 -no-boot-anim -skin 1080x1920"
 
 alias gdb='dlv debug --headless --listen=:2345 --api-version=2 --accept-multiclient'
 
@@ -176,12 +174,25 @@ alias update='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y'
 alias sshwy='ssh -i /home/lucky/dev/mine/whenyah/unlucky.pem ubuntu@43.134.228.189'
 alias fd=fdfind
 
+# function
+emuside() {
+    swaymsg '[title="^Emulator"] move scratchpad' > /dev/null 2>&1
+}
+
 bri() {
     if [ -z "$1" ]; then
         echo "missing argument: bri <value:15>"
         return 1
     fi
     sudo brightnessctl set $1%
+}
+
+cn() {
+    if [ -z "$1" ]; then
+        echo "missing argument: cn <directory>"
+        return 1
+    fi
+    cd $1 && nvim .
 }
 
 export MODEL="qwen2.5-coder:3b"
